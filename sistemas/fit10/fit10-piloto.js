@@ -771,7 +771,7 @@
     setLoadHint("Carregando modelo 3D...");
 
     if (typeof Fit10Assets === "undefined") {
-      showLoaderError("Biblioteca 3D nao carregou. Confira vendor/three.js.");
+      showLoaderError("Biblioteca 3D nao carregou. Confira vendor/fit10-assets.js no CDN.");
       return;
     }
 
