@@ -266,15 +266,29 @@ function getHeaderClearance() {
   return Number.isFinite(cssVal) && cssVal > 0 ? cssVal : 0;
 }
 
+let lenisRefreshBound = false;
+
 function syncExternalScrollers(jumpY) {
+  if (window.ScrollTrigger && typeof window.ScrollTrigger.addEventListener === 'function' && !lenisRefreshBound) {
+    lenisRefreshBound = true;
+    window.ScrollTrigger.addEventListener('refresh', () => {
+      if (window.lenis && typeof window.lenis.resize === 'function') window.lenis.resize();
+    });
+  }
+  if (window.ScrollTrigger) {
+    if (typeof window.ScrollTrigger.sort === 'function') window.ScrollTrigger.sort();
+    if (typeof jumpY !== 'number' && typeof window.ScrollTrigger.refresh === 'function') {
+      window.ScrollTrigger.refresh();
+    }
+  }
   if (window.lenis) {
     if (typeof window.lenis.resize === 'function') window.lenis.resize();
     if (typeof jumpY === 'number' && typeof window.lenis.scrollTo === 'function') {
       window.lenis.scrollTo(jumpY, { immediate: true, force: true });
     }
   }
-  if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
-    window.ScrollTrigger.refresh();
+  if (typeof jumpY === 'number' && window.ScrollTrigger && typeof window.ScrollTrigger.update === 'function') {
+    window.ScrollTrigger.update();
   }
 }
 

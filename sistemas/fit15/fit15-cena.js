@@ -1,4 +1,4 @@
-import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap, ScrollTrigger } from './vendor/fit15-deps.js';
+import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap as bundledGsap, ScrollTrigger as bundledScrollTrigger } from './vendor/fit15-deps.js';
 
 import { createOrbitalMotion, orbitCameraDistance, orbitHalfHeight } from './fit15-orbita.js';
 
@@ -6,6 +6,8 @@ import { createStory, createProfileFlight, createGroupFlight, chapterPanels } fr
 import { profileKey, overheadKeys, connectionKeys, accessoryKeys, moduleKeys } from './fit15-pecas.js';
 import { createAssembly, createAssemblyCamera } from './fit15-montagem.js';
 
+const gsap = (typeof window !== 'undefined' && window.gsap && window.ScrollTrigger) ? window.gsap : bundledGsap;
+const ScrollTrigger = (typeof window !== 'undefined' && window.gsap && window.ScrollTrigger) ? window.ScrollTrigger : bundledScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
 
 const assetURL = new URL('./modelos/fit15.glb', import.meta.url);

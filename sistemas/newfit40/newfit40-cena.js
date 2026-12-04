@@ -1,4 +1,4 @@
-import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap, ScrollTrigger } from './vendor/newfit40-deps.js';
+import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap as bundledGsap, ScrollTrigger as bundledScrollTrigger } from './vendor/newfit40-deps.js';
 
 import { createOrbitalMotion, orbitCameraDistance, orbitHalfHeight } from './newfit40-orbita.js';
 
@@ -6,6 +6,8 @@ import { createStory, createProfileFlight, createGroupFlight, profileKey, flatCu
   overheadProfileKey, connectionKeys, accessoryKeys, moduleKeys, chapterPanels } from './newfit40-detalhes.js';
 import { createAssembly, createAssemblyCamera } from './newfit40-montagem.js';
 
+const gsap = (typeof window !== 'undefined' && window.gsap && window.ScrollTrigger) ? window.gsap : bundledGsap;
+const ScrollTrigger = (typeof window !== 'undefined' && window.gsap && window.ScrollTrigger) ? window.ScrollTrigger : bundledScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
 
 const assetURL = new URL('./modelos/newfit40.glb', import.meta.url);

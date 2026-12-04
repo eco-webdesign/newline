@@ -1,8 +1,10 @@
-import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap, ScrollTrigger } from './vendor/fit10-deps.js';
+import { THREE, GLTFLoader, MeshoptDecoder, RoomEnvironment, gsap as bundledGsap, ScrollTrigger as bundledScrollTrigger } from './vendor/fit10-deps.js';
 import { chapters, pieces } from './fit10-roteiro.js';
 import { makeStory } from './fit10-tempo.js';
 import { createOrbit, orbitDistance, orbitHeight } from './fit10-orbita.js';
 
+const gsap = (typeof window !== 'undefined' && window.gsap && window.ScrollTrigger) ? window.gsap : bundledGsap;
+const ScrollTrigger = (typeof window !== 'undefined' && window.gsap && window.ScrollTrigger) ? window.ScrollTrigger : bundledScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
 const { lerp, degToRad, radToDeg, smoothstep } = THREE.MathUtils;
 const asset = new URL('./modelos/fit10.glb', import.meta.url);
