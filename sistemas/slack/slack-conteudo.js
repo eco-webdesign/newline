@@ -1,0 +1,31 @@
+export const tabelas = {
+  cintas: ["cintas-48v"],
+  "luminarias-1": ["MS1946PT", "MP1947PT", "MP1948PT"],
+  "luminarias-2": ["MP1949PT", "MP2277PT"],
+  lineares: ["ML1952PT", "ML1950PT", "ML1951PT"],
+};
+
+export const nomesDosPontos = {
+  AC1962PT: "Ponto de fixação canopla",
+  AC1969PT: "Ponto de fixação fivela",
+  AC1964PT: "Clipe de suspensão",
+  AC1965PT: "Cabo de suspensão para haste rígida",
+  AC1966PT: "Haste rígida para suspensão",
+  AC1968PT: "Clipe de fixação em haste rígida",
+  AC1971PT: "Ponteira para cinta",
+  AC1970PT: "Terminal para cinta",
+  AC1963PT: "Contrapeso",
+  AC1958PT: "Canopla alimentadora para fonte alojada",
+  AC1959PT: "Canopla alimentadora para fonte remota",
+  AC1960PT: "Canopla alimentadora de embutir",
+  AC1961PT: "Conector alimentador de embutir",
+  DR1956: "Fonte alojada 100 W",
+  DR1957: "Fonte alojada 200 W",
+  DR2395: "Fonte remota Dual Dim Full 60 W",
+  DR2396: "Fonte remota Dual Dim Full 100 W",
+  DR2397: "Fonte remota Dual Dim Full 200 W",
+  DR2391: "Fonte remota LED 100 W",
+  DR2392: "Fonte remota LED 200 W",
+  DR2393: "Fonte remota LED 360 W",
+  DR2394: "Fonte remota LED 600 W",
+};
