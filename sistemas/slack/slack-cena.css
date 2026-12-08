@@ -1,0 +1,25 @@
+[data-slack] {
+  height: 720vh;
+  height: 720svh;
+  background: #e8e4db;
+}
+
+[data-slack-stage] {
+  position: sticky;
+  top: var(--slack-top, 0px);
+  width: 100%;
+  height: calc(100vh - var(--slack-top, 0px));
+  height: calc(100dvh - var(--slack-top, 0px));
+  isolation: isolate;
+  overflow: hidden;
+  background: #e8e4db;
+}
+
+[data-slack-canvas] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: var(--slack-scene-opacity, .13);
+}

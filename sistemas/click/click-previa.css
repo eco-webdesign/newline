@@ -1,0 +1,144 @@
+@font-face {
+  font-family: Montserrat;
+  src: url("./fontes/montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #242523;
+  font-family: Montserrat, Arial, sans-serif;
+}
+[hidden] { display: none !important; }
+.click-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: end center;
+  padding: 0 1rem clamp(4rem, 9vh, 7rem);
+  text-align: center;
+  pointer-events: none;
+  opacity: var(--click-text-opacity, 1);
+}
+.click-intro > span,
+.click-family {
+  font-size: .68rem;
+  font-weight: 620;
+  line-height: 1.55;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+.click-intro h1 {
+  margin: .13em -.22em .08em 0;
+  font-size: clamp(3.1rem, 6.8vw, 7rem);
+  font-weight: 440;
+  line-height: .90;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+}
+.click-intro p {
+  margin: 1rem 0 0;
+  font-size: .73rem;
+  letter-spacing: .07em;
+}
+.click-intro p span { display: inline-block; margin-inline-start: .35rem; }
+.click-panel {
+  position: absolute;
+  inset: 50% clamp(2.2rem, 6.8vw, 8rem) auto auto;
+  width: min(31%, 29rem);
+  transform: translateY(-50%);
+  opacity: var(--click-text-opacity, 1);
+  pointer-events: none;
+}
+.click-family { margin: 0 0 1rem; color: #51534f; }
+.click-panel h2 {
+  margin: 0;
+  max-width: 11em;
+  font-size: clamp(1.6rem, 3vw, 3.55rem);
+  font-weight: 470;
+  line-height: 1.04;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+}
+.click-copy {
+  max-width: 26em;
+  margin: 1.05rem 0 0;
+  font-size: .91rem;
+  line-height: 1.65;
+}
+.click-molduras {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  max-width: 18rem;
+}
+.click-molduras li,
+.click-specs th,
+.click-specs td {
+  padding: .57rem .04rem;
+  border-top: 1px solid #2829233b;
+  font-size: .76rem;
+  line-height: 1.3;
+}
+.click-molduras li { display: flex; gap: .75rem; align-items: baseline; }
+.click-molduras li span { width: 1.2rem; color: #51534f; font-variant-numeric: tabular-nums; }
+.click-spec-card {
+  padding: clamp(.95rem, 1.55vw, 1.4rem) clamp(1rem, 1.8vw, 1.55rem) .65rem;
+  background: #fff;
+  border: 1px solid #201e1714;
+  border-radius: .25rem;
+}
+.click-spec-card h2 {
+  max-width: 15em;
+  font-size: clamp(1.4rem, 2.35vw, 2.65rem);
+}
+.click-specs {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.click-specs th, .click-specs td { font-size: .80rem; }
+.click-specs th { text-align: left; font-weight: 540; }
+.click-specs td { text-align: right; }
+.click-spec-reservation { padding: .9rem 1rem; }
+.click-spec-reservation h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.click-status {
+  position: absolute;
+  inset: auto 0 1rem;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  padding: .55rem .75rem;
+  background: #f1f0ec;
+  font-size: .8rem;
+  text-align: center;
+}
+@media (max-aspect-ratio: 1/1) {
+  .click-intro { padding-bottom: 17svh; }
+  .click-panel {
+    inset: auto 7vw 5svh;
+    width: auto;
+    transform: none;
+  }
+  .click-family { margin-bottom: .48rem; }
+  .click-panel h2 { max-width: none; font-size: clamp(1.35rem, 5.2vw, 2.2rem); }
+  .click-copy { margin-top: .55rem; font-size: .76rem; line-height: 1.45; }
+  .click-molduras, .click-specs { margin-top: .65rem; max-width: none; }
+  .click-spec-card { padding: .7rem .8rem .5rem; }
+  .click-spec-card h2 { font-size: clamp(1.18rem, 4.8vw, 1.75rem); }
+  .click-molduras { display: grid; grid-template-columns: 1fr 1fr; column-gap: .8rem; }
+  .click-molduras li { padding-block: .27rem; font-size: .64rem; }
+  .click-specs th, .click-specs td { padding-block: .27rem; font-size: .76rem; }
+}
+@media (max-height: 600px) and (min-aspect-ratio: 1/1) {
+  .click-panel h2 { font-size: clamp(1.3rem, 2.6vw, 2.15rem); }
+  .click-spec-card h2 { font-size: clamp(1.2rem, 2.1vw, 1.85rem); }
+  .click-family { margin-bottom: .5rem; }
+  .click-specs, .click-molduras { margin-top: .6rem; }
+  .click-specs th, .click-specs td, .click-molduras li { padding-block: .25rem; }
+}
+
+
