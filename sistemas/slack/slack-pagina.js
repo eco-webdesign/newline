@@ -120,17 +120,41 @@ function createContentController(section) {
   const markers = new Map();
   let activePanel;
 
-  function tablePlaceholder(code) {
+  function codeStem(code) {
+    return String(code || "").replace(/(PT|BR|TE)$/i, "");
+  }
+
+  function findFichaRow(code) {
+    if (code === "cintas-48v") {
+      return section.querySelector('[data-slack-spec="cintas"] .fichaTec__row');
+    }
+    const rows = Array.from(section.querySelectorAll("[data-slack-spec] .fichaTec__row"));
+    const exact = rows.find((row) => Array.from(row.querySelectorAll("td")).some((td) => td.textContent.trim() === code));
+    if (exact) return exact;
+    const stem = codeStem(code);
+    return rows.find((row) => Array.from(row.querySelectorAll("td")).some((td) => codeStem(td.textContent.trim()) === stem)) || null;
+  }
+
+  function resolveFichaNode(code) {
     const slot = document.createElement("div");
-    slot.className = "slack-table-placeholder";
     slot.dataset.slackTable = code;
+    const row = findFichaRow(code);
+    if (row) {
+      slot.className = "slack-table-ficha";
+      slot.append(row.cloneNode(true));
+      return slot;
+    }
+    const label = nomesDosPontos[code] || code;
+    slot.className = "slack-table-placeholder";
     slot.setAttribute("role", "group");
-    slot.setAttribute("aria-label", "Espaco para a tabela de " + (nomesDosPontos[code] || code));
+    slot.setAttribute("aria-label", "Ficha tecnica indisponivel para " + label);
+    slot.textContent = "Ficha tecnica oficial ainda nao disponivel para " + label + ".";
     return slot;
   }
 
   function createMarker(target, code, isPower) {
-    const name = (nomesDosPontos[code] || code) + " · " + code;
+    const labelText = nomesDosPontos[code] || code;
+    const name = labelText + " · " + code;
     const button = document.createElement("button");
     const label = document.createElement("span");
     button.type = "button";
@@ -143,8 +167,8 @@ function createContentController(section) {
     label.textContent = isPower ? code : "+";
     button.append(label);
     button.addEventListener("click", () => {
-      dialog.setAttribute("aria-label", "Espaco para a tabela de " + name);
-      dialogBody.replaceChildren(tablePlaceholder(code));
+      dialog.setAttribute("aria-label", name);
+      dialogBody.replaceChildren(resolveFichaNode(code));
       dialog.showModal();
     });
     markers.set(code, button);
@@ -160,7 +184,7 @@ function createContentController(section) {
       const area = document.createElement("div");
       area.className = chapter === "cintas" ? "slack-side" : "slack-deck";
       area.style.setProperty("--columns", codes.length);
-      area.append(...codes.map(tablePlaceholder));
+      area.append(...codes.map(resolveFichaNode));
       panel.append(area);
     } else {
       for (const code of Object.keys(percursoSlack[chapter] || {})) createMarker(panel, code, chapter === "fontes");
