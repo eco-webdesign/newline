@@ -116,7 +116,7 @@ try {
   const gallery = await mountSlack(root, { modelURL, mobileModelURL });
   status.hidden = true;
   const initial = new URLSearchParams(location.search).get("passo");
-  if (initial && /^[1-7]$/.test(initial)) gallery.goToStep(Number(initial), { animated: false });
+  if (initial && /^[1-8]$/.test(initial)) gallery.goToStep(Number(initial), { animated: false });
   root.dataset.slackReady = "";
 } catch (error) {
   status.textContent = "A galeria 3D não carregou.";

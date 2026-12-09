@@ -107,9 +107,10 @@ export async function mountSlack(root, {
       sceneOpacity = 1;
       stage.style.setProperty("--slack-scene-opacity", "1");
     }
-    const opacity = motion.matches ? 1 : active === 0
-      ? 1 - smooth((distance - .055) / .36)
-      : 1 - smooth((distance - .16) / .28);
+    /* Fit pattern: Abertura (0) + Encerramento (last) keep scene lit but ficha opacity 0. */
+    const opacity = (active === 0 || active === last)
+      ? 0
+      : motion.matches ? 1 : 1 - smooth((distance - .16) / .28);
     const group = active === 5 ? "fixacao" : active === 6 ? "fontes" : null;
     const points = group ? anchors[group].map(([code, point]) => {
       projected.copy(point).project(camera);

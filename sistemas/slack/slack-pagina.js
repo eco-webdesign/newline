@@ -205,8 +205,10 @@ function createContentController(section) {
   };
 
   function setSpec(chapter, opacity) {
+    /* Fit pattern: Abertura + Encerramento never show ficha (no translucent ghost). */
+    const allow = chapter && chapter !== "inicio" && chapter !== "encerramento";
     for (const [id, el] of specPanels) {
-      const on = id === chapter;
+      const on = allow && id === chapter;
       const op = on ? opacity : 0;
       el.style.opacity = op.toFixed(3);
       el.style.visibility = op > 0.003 ? "visible" : "hidden";
@@ -232,11 +234,20 @@ function createContentController(section) {
     setSpec(chapter, opacity);
 
     if (closing) {
-      const nearEnd = progress > 0.92;
-      closing.style.opacity = nearEnd ? "1" : "0";
-      closing.style.visibility = nearEnd ? "visible" : "hidden";
-      closing.setAttribute("aria-hidden", String(!nearEnd));
-      closing.inert = !nearEnd;
+      /* Fit Encerramento: dedicated final step, not an overlay on Fontes. */
+      const onClosing = chapter === "encerramento";
+      closing.style.opacity = onClosing ? "1" : "0";
+      closing.style.visibility = onClosing ? "visible" : "hidden";
+      closing.setAttribute("aria-hidden", String(!onClosing));
+      closing.inert = !onClosing;
+      if (onClosing) {
+        for (const el of specPanels.values()) {
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
+          el.style.pointerEvents = "none";
+          el.setAttribute("aria-hidden", "true");
+        }
+      }
     }
 
     if (!points || points.length === 0) return;
