@@ -237,11 +237,8 @@ function initClickSection(section) {
       .catch((error) => {
         console.error("Erro ao montar o Sistema Click 3D:", error);
         section.dataset.clickState = "fallback";
-        const status = section.querySelector("[data-click-status]");
-        if (status) {
-          status.hidden = false;
-          status.textContent = "A apresentacao 3D nao pode ser carregada.";
-        }
+        const fallback = section.querySelector("[data-click-fallback]");
+        if (fallback) fallback.textContent = "A apresentacao 3D nao pode ser carregada.";
         throw error;
       });
     return mountPromise;

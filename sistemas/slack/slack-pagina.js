@@ -280,11 +280,8 @@ function initSlackSection(section) {
       .catch((error) => {
         console.error("Erro ao montar o Sistema Slack 3D:", error);
         section.dataset.slackState = "fallback";
-        const status = section.querySelector("[data-slack-status]");
-        if (status) {
-          status.hidden = false;
-          status.textContent = "A galeria 3D nao pode ser carregada.";
-        }
+        const fallback = section.querySelector("[data-slack-fallback]");
+        if (fallback) fallback.textContent = "A apresentacao 3D nao pode ser carregada.";
         throw error;
       });
     return mountPromise;
