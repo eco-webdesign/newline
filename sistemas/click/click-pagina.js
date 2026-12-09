@@ -230,7 +230,9 @@ function initClickSection(section) {
     mountPromise = import("./click-cena.js")
       .then(async ({ mountClick }) => {
         createContentController(section);
-        return mountClick(section);
+        const api = await mountClick(section);
+        section.dataset.clickState = "ready";
+        return api;
       })
       .catch((error) => {
         console.error("Erro ao montar o Sistema Click 3D:", error);

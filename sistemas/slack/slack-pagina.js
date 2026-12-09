@@ -274,6 +274,7 @@ function initSlackSection(section) {
       .then(async ({ mountSlack }) => {
         createContentController(section);
         api = await mountSlack(section);
+        section.dataset.slackState = "ready";
         return api;
       })
       .catch((error) => {
