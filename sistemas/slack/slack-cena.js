@@ -86,7 +86,11 @@ export async function mountSlack(root, {
     const horizontalFit = Math.max(1, 1.28 / camera.aspect);
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * horizontalFit));
     const shift = THREE.MathUtils.lerp(a.shift, b.shift, t);
+    const closingPan = !portrait && current > last - 0.55
+      ? Math.min(1, Math.max(0, (current - (last - 0.55)) / 0.45)) * 0.24
+      : 0;
     if (portrait) camera.setViewOffset(width, height, 0, shift * height, width, height);
+    else if (closingPan > 0.001) camera.setViewOffset(width, height, width * closingPan, 0, width, height);
     else camera.clearViewOffset();
     camera.up.copy(upright);
     if (portrait && index === last - 1) camera.up.lerp(tabletopUp, t).normalize();

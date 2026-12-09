@@ -15,7 +15,7 @@ const vertical = pose([.18,-.88,1.50],2.83,[0,-.56,0],1.08,{fov:12,portrait:1.31
 const pendant = pose([.025,-.205,1],8.81,[0,-3.55,0],1.38,{fov:10,portrait:1.49,lift:.17});
 
 const mosaic = pose([0,-3.4,.115],3.46,[0,-.05,0],3.11,
-  { shift:0,portrait:1.04,lift:0,desktopLift:0,fov:15 });
+  { shift:.28,portrait:1.04,lift:0,desktopLift:0,fov:15 });
 
 function presentation(model, title, category, frame, info, camera = explode) {
   return {

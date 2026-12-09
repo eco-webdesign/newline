@@ -142,6 +142,14 @@ function createContentController(section) {
       el.style.pointerEvents = op > 0.5 ? "auto" : "none";
       el.setAttribute("aria-hidden", String(op <= 0.003));
     }
+    /* Fit parity: host fichaTec panels replace the CDN simple white card */
+    if (panel) {
+      const useHostFicha = Boolean(target);
+      if (useHostFicha) {
+        panel.hidden = true;
+        panel.classList.remove("click-spec-card");
+      }
+    }
   }
 
   function renderStep(step) {
@@ -160,10 +168,15 @@ function createContentController(section) {
       copy.textContent = text || "";
     }
     if (list) list.hidden = kind !== "frames";
-    if (panel) panel.classList.toggle("click-spec-card", Boolean(specs));
+    /* Module steps 9-16 and moldura steps 2-3 use host fichaTec; skip simple card */
+    const hostFichaStep = step === 2 || step === 3 || (step >= 9 && step <= 16);
+    if (panel) {
+      panel.classList.toggle("click-spec-card", Boolean(specs) && !hostFichaStep);
+      if (hostFichaStep) panel.hidden = true;
+    }
     if (table) {
-      table.hidden = !specs;
-      if (specs) {
+      table.hidden = !specs || hostFichaStep;
+      if (specs && !hostFichaStep) {
         table.tBodies[0].replaceChildren(...Object.entries(specs).map(([label, value]) => {
           const row = document.createElement("tr");
           const term = document.createElement("th");
@@ -192,6 +205,15 @@ function createContentController(section) {
       closing.style.visibility = nearEnd ? "visible" : "hidden";
       closing.setAttribute("aria-hidden", String(!nearEnd));
       closing.inert = !nearEnd;
+      if (nearEnd) {
+        if (panel) panel.hidden = true;
+        for (const el of specPanels.values()) {
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
+          el.style.pointerEvents = "none";
+          el.setAttribute("aria-hidden", "true");
+        }
+      }
     }
   }
 
