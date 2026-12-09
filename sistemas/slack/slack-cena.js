@@ -93,16 +93,15 @@ export async function mountSlack(root, {
     camera.lookAt(aim);
     camera.updateMatrixWorld();
     const distance = Math.abs(current - active);
-    const lightLevel = active === 0 ? 0 : motion.matches ? 1
+    /* Abertura: base de estudio (nao zerar). Demais passos: falloff por distancia. */
+    const lightLevel = motion.matches || active === 0 ? 1
       : 1 - THREE.MathUtils.smootherstep(distance, .025, .5);
     lighting.update(camera, active, lightLevel);
     renderer.render(scene, camera);
 
-    const introFade = motion.matches ? Number(active !== 0) : smooth((current - .035) / .48);
-    const nextSceneOpacity = THREE.MathUtils.lerp(.13, 1, introFade);
-    if (sceneOpacity !== nextSceneOpacity) {
-      sceneOpacity = nextSceneOpacity;
-      stage.style.setProperty("--slack-scene-opacity", sceneOpacity);
+    if (sceneOpacity !== 1) {
+      sceneOpacity = 1;
+      stage.style.setProperty("--slack-scene-opacity", "1");
     }
     const opacity = motion.matches ? 1 : active === 0
       ? 1 - smooth((distance - .055) / .36)

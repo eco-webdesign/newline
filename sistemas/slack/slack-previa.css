@@ -17,22 +17,24 @@
 }
 
 .slack-wash {
-  background: linear-gradient(180deg, #14101117, transparent 22%, transparent 76%, #17131632);
+  opacity: 0;
+  background: none;
 }
 
 [data-slack-panel] { opacity: var(--panel-opacity, 0); }
 
 .slack-intro {
-  display: grid;
+  display: none;
   place-items: center;
 }
 
 .slack-intro h1 {
-  margin: 0 0 3vh .13em;
-  font-size: clamp(80px, 12vw, 208px);
-  line-height: .84;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
   font-weight: 500;
-  letter-spacing: .13em;
+  letter-spacing: normal;
+  opacity: 0;
 }
 
 .slack-side {
@@ -169,7 +171,8 @@
 }
 
 [data-slack-layout="portrait"] .slack-intro h1 {
-  font-size: clamp(54px, 14vw, 112px);
+  font-size: 1rem;
+  opacity: 0;
 }
 
 [data-slack-layout="portrait"] :is(.slack-side, .slack-deck) {
